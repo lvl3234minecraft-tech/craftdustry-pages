@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craftdustry MMO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Chakra+Petch:wght@600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a game's launch poster — night sky over an alien mining colony, confident and playful.
+   IDEA: the page behaves like the game's own HUD: chamfered sci-fi panels, hotbar slots, Aetherium glow.
+   PICTURE: the real game running inside a handheld frame, Aetherium crystals floating around it.
+   COLOUR and TYPE: the game's palette — deep space #080b12, cyan #4ff3eb, purple #a855f7; Pixelify Sans for the name, Chakra Petch for titles, Rubik for text.
+   LAYOUT: centred poster hero, hotbar-style feature row, snap gallery, two-column install, footer. */
+:root{color-scheme:dark;--bg:#080b12;--bg2:#0d1220;--panel:#111727;--line:#ffffff17;--ink:#e9edf6;--muted:#9ba5bb;--cyan:#4ff3eb;--purple:#a855f7;--gold:#f2c14e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cyan)}
+img.px{image-rendering:pixelated}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h2{font:700 clamp(28px,4vw,40px)/1.1 "Chakra Petch",sans-serif;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 32px;max-width:62ch}
+
+/* topo */
+nav{position:sticky;top:0;z-index:20;background:#080b12d9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;height:60px;padding:0 max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 20px "Pixelify Sans",sans-serif}
+.brand img{width:26px;height:26px}
+.links{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+.links a{color:var(--muted);text-decoration:none;font-size:15px}
+.links a:hover{color:var(--ink)}
+.nav-dl{padding:8px 14px;border-radius:9px;background:var(--cyan);color:#05211f!important;font-weight:700}
+@media(max-width:760px){.links a:not(.nav-dl){display:none}}
+
+/* herói */
+.hero{position:relative;text-align:center;padding-top:clamp(48px,7vw,96px);overflow:hidden;
+  background:radial-gradient(70% 60% at 50% 0%,#1b1638 0%,transparent 70%),radial-gradient(40% 40% at 85% 40%,#0c2b3355,transparent 70%),var(--bg)}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 32% 68%,#cfe,transparent),radial-gradient(1.5px 1.5px at 72% 18%,#fff,transparent),radial-gradient(1px 1px at 88% 58%,#dff,transparent),radial-gradient(1px 1px at 52% 40%,#fff,transparent),radial-gradient(1px 1px at 6% 80%,#e9d5ff,transparent),radial-gradient(1.5px 1.5px at 94% 86%,#fff,transparent)}
+.logo{font:700 clamp(46px,9vw,104px)/1 "Pixelify Sans",sans-serif;margin:0;letter-spacing:.01em;color:var(--cyan);
+  text-shadow:0 4px 0 #1b6f6b,0 8px 0 #0b2f33,0 0 40px #4ff3eb55}
+.logo span{color:var(--purple);text-shadow:0 4px 0 #5b2a91,0 8px 0 #2b1447,0 0 40px #a855f755}
+.lead{max-width:640px;margin:22px auto 30px;color:var(--muted);font-size:clamp(17px,2vw,19px)}
+.lead b{color:var(--cyan);font-weight:500}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border:0;cursor:pointer;text-decoration:none;
+  font:700 18px "Chakra Petch",sans-serif;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.btn img{width:28px;height:28px}
+.btn.dl{background:var(--cyan);color:#05211f;box-shadow:0 0 0 2px #4ff3eb}
+.btn.dl:hover{background:#7ff7f1}
+.btn.dl.off{background:#222b40;color:#9ba5bb;cursor:default}
+.btn.alt{background:#ffffff0d;color:var(--ink);outline:1px solid #ffffff30}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.meta{margin-top:12px;font-size:14px;color:var(--muted)}
+.meta span{white-space:nowrap}
+
+.stage{position:relative;max-width:980px;margin:clamp(40px,6vw,64px) auto 0}
+.device{position:relative;z-index:2;padding:14px;border-radius:26px;background:linear-gradient(180deg,#1d2438,#0e1322);
+  box-shadow:0 0 0 1px #ffffff1c,0 40px 90px #000c,0 0 80px #a855f72a}
+.device img{display:block;width:100%;border-radius:14px}
+.float{position:absolute;z-index:3;width:clamp(36px,5vw,64px);filter:drop-shadow(0 0 14px #4ff3eb99);animation:bob 4s ease-in-out infinite}
+.f1{left:-2%;top:12%}.f2{right:-1%;top:4%;animation-delay:-1.3s;filter:drop-shadow(0 0 14px #a855f799)}
+.f3{right:4%;bottom:-6%;animation-delay:-2.4s}.f4{left:6%;bottom:-8%;animation-delay:-.7s;filter:drop-shadow(0 0 14px #a855f799)}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}}
+.ground{height:70px;margin-top:-40px;background:linear-gradient(180deg,transparent,#0d1220 60%)}
+
+/* recursos: estilo hotbar */
+.feats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.slot{position:relative;padding:20px 20px 22px;background:var(--panel);
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);box-shadow:inset 0 0 0 1px var(--line)}
+.slot .ico{width:52px;height:52px;display:grid;place-items:center;background:#0a0e18;margin-bottom:14px;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:inset 0 0 0 1.5px var(--c,#4ff3eb)}
+.slot .ico img{width:32px;height:32px}
+.slot h3{margin:0 0 4px;font:700 19px "Chakra Petch",sans-serif}
+.slot p{margin:0;color:var(--muted);font-size:15px}
+.slot .n{position:absolute;top:10px;right:14px;font:600 13px "Pixelify Sans";color:#ffffff40}
+
+/* galeria */
+.gal-wrap{position:relative}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(86%,620px);scroll-snap-align:start;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gal img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.gal figcaption{padding:12px 16px;color:var(--muted);font-size:15px}
+.gal-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.gal-nav button{width:48px;height:48px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff0a;color:var(--ink);font-size:20px;cursor:pointer}
+.gal-nav button:focus-visible{outline:3px solid var(--cyan)}
+
+/* instalar */
+.alt-band{background:var(--bg2);border-block:1px solid var(--line)}
+.two{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:15px 16px 15px 62px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:30px;height:30px;display:grid;place-items:center;
+  font:700 16px "Pixelify Sans";color:#05211f;background:var(--cyan);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.steps.p li::before{background:var(--purple);color:#fff}
+.note{margin-top:16px;padding:14px 16px;border-radius:12px;background:#f2c14e12;border:1px solid #f2c14e50;color:#f3dca2;font-size:15px}
+.req{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.req span{padding:6px 12px;border-radius:99px;background:#ffffff0b;border:1px solid var(--line);font-size:14px;color:var(--muted)}
+
+/* dúvidas */
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 18px;font-weight:500;min-height:44px}
+details p{margin:0;padding:0 18px 16px;color:var(--muted)}
+
+/* chamada final */
+.final{text-align:center;background:radial-gradient(60% 80% at 50% 100%,#1b1638,transparent 70%),var(--bg)}
+.final .row{display:flex;justify-content:center;gap:10px;margin-bottom:22px}
+.final .row img{width:40px;height:40px}
+footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+
+#zoom{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:#000e;cursor:zoom-out}
+#zoom.on{display:flex}
+#zoom img{max-width:100%;max-height:100%;border-radius:10px}
+@media(max-width:600px){.f1,.f4{display:none}.device{padding:8px;border-radius:16px}.device img{border-radius:9px}.btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="brand" href="#topo"><img class="px" src="img/aetherium.png" alt=""> Craftdustry MMO</a>
+    <div class="links">
+      <a href="#recursos">Recursos</a>
+      <a href="#imagens">Imagens</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="nav-dl js-dl" href="#instalar">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="topo">
+  <div class="stars"></div>
+  <div class="in" style="position:relative">
+    <h1 class="logo">Craftdustry <span>MMO</span></h1>
+    <p class="lead">Sua nave caiu num planeta desconhecido. Minere, monte linhas de produção automáticas
+      e evolua tudo com <b>Aetherium</b>, a moeda e a energia do jogo. Sozinho ou com amigos no mesmo Wi-Fi.</p>
+    <div class="cta">
+      <a class="btn dl js-dl" id="dl" href="#instalar"><img class="px" src="img/aetherium.png" alt=""><span id="dl-label">Baixar para Android</span></a>
+      <a class="btn alt" href="#imagens">Ver o jogo</a>
+    </div>
+    <p class="meta"><span id="dl-version">Versão 0.1.0</span> · <span>Android 7.0 ou mais novo</span> · <span>Grátis</span> · <span>Funciona sem internet</span></p>
+
+    <div class="stage">
+      <img class="float px f1" src="img/aether_crystals.png" alt="">
+      <img class="float px f2" src="img/aether_core.png" alt="">
+      <img class="float px f3" src="img/aether_shard.png" alt="">
+      <img class="float px f4" src="img/ship.png" alt="">
+      <div class="device"><img class="px" src="img/rede.png" alt="Jogo rodando: nave, esteiras, refinaria e dois jogadores" width="800" height="400"></div>
+    </div>
+  </div>
+</header>
+<div class="ground"></div>
+
+<section class="band" id="recursos" style="background:var(--bg2)">
+  <div class="in">
+    <h2>Explore, automatize e evolua</h2>
+    <p class="sub">Exploração e mineração, um personagem que cresce e fábricas inteiras numa grade, tudo em pixel art com relevo 2.5D.</p>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+<section class="band" id="imagens">
+  <div class="in">
+    <h2>Imagens do jogo</h2>
+    <p class="sub">Capturas reais do jogo rodando. Toque numa imagem para ampliar.</p>
+    <div class="gal-wrap">
+      <div class="gal" id="gal" tabindex="0" aria-label="Galeria de imagens"></div>
+      <div class="gal-nav">
+        <button type="button" id="prev" aria-label="Imagem anterior">‹</button>
+        <button type="button" id="next" aria-label="Próxima imagem">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt-band" id="instalar">
+  <div class="in two">
+    <div>
+      <h2>Instalar</h2>
+      <p class="sub">O jogo vem num arquivo APK.</p>
+      <ol class="steps">
+        <li>Toque em <b>Baixar para Android</b> e baixe o arquivo <b>.apk</b>.</li>
+        <li>Abra o arquivo. Se o Android pedir, permita <i>instalar apps desconhecidos</i> para o navegador.</li>
+        <li>Toque em <b>Instalar</b> e comece pelo tutorial.</li>
+      </ol>
+      <div class="req"><span>Android 7.0+</span><span>Cerca de 27 MB</span><span>Português · English · Español</span></div>
+    </div>
+    <div>
+      <h2>Atualizar</h2>
+      <p class="sub">Seus mundos continuam.</p>
+      <ol class="steps p">
+        <li>Baixe o APK da versão nova.</li>
+        <li>Instale <b>por cima</b> do jogo que já está no celular. Não desinstale.</li>
+      </ol>
+      <div class="note">Vai trocar de celular ou desinstalar? Antes, em <b>Mundo aberto</b> → ⋮ → <b>Exportar</b>, salve cada mundo como arquivo <b>.cdsave</b>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="duvidas">
+  <div class="in">
+    <h2>Dúvidas</h2>
+    <details><summary>Precisa de internet?</summary>
+      <p>Não. Sozinho, o jogo funciona offline. Para jogar com amigos, os celulares só precisam estar no mesmo Wi-Fi, ou um ligado ao hotspot do outro.</p></details>
+    <details><summary>Como jogar com amigos?</summary>
+      <p>No menu, toque em <b>Mesma rede (Wi-Fi)</b>. Uma pessoa hospeda um mundo salvo; as outras tocam na partida que aparece na lista ou digitam o IP mostrado no topo da tela de quem hospeda. Até 5 jogadores.</p></details>
+    <details><summary>Dá para colocar mods?</summary>
+      <p>Sim. Em <b>Configurações → Mods</b>, toque em <b>Adicionar mod (.zip)</b> e depois em <b>Reiniciar jogo</b>. Para jogar junto, todos precisam ter os mesmos mods.</p></details>
+    <details><summary>Apareceu “app não instalado” ao atualizar</summary>
+      <p>A versão que está no celular veio de outro lugar. Exporte seus mundos, desinstale e instale de novo.</p></details>
+    <details><summary>Vai ter MMO online?</summary>
+      <p>Está nos planos. Por enquanto, o modo Online mostra “Em breve”.</p></details>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="in">
+    <div class="row"><img class="px" src="img/copper_pickaxe.png" alt=""><img class="px" src="img/drill.png" alt=""><img class="px" src="img/conveyor.png" alt=""><img class="px" src="img/aetherium.png" alt=""><img class="px" src="img/ship.png" alt=""></div>
+    <h2>Pronto para a primeira expedição?</h2>
+    <p class="sub" style="margin-inline:auto">Baixe, comece pelo tutorial e monte a sua primeira linha de produção.</p>
+    <a class="btn dl js-dl" href="#instalar"><img class="px" src="img/aetherium.png" alt=""><span class="js-dl-label">Baixar para Android</span></a>
+  </div>
+</section>
+
+<footer>Craftdustry MMO · feito com Flutter e Flame</footer>
+<div id="zoom" role="dialog" aria-label="Imagem ampliada"><img alt=""></div>
+
+<script>
+{
+  // ===== Edite aqui =====
+  const DOWNLOAD_URL = "https://www.mediafire.com/file/6fswre6sgvemjs1/CraftdustryMMO-v0.1.0-build3.apk/file"; // link do APK no MediaFire
+  const VERSION = "0.1.0 · build 3";
+  // ======================
+
+  const feats = [
+    ["copper_pickaxe", "#4ff3eb", "Explore e minere", "Mundos gerados por seed, biomas, minérios, rochas e destroços antigos para reparar."],
+    ["drill", "#a855f7", "Automatize", "Perfuratrizes, esteiras e refinarias trabalham sozinhas e levam tudo até a sua nave."],
+    ["thruster", "#4ff3eb", "Evolua a nave", "Gaste Aetherium em novos níveis de nave, módulos, porão de carga e equipamentos."],
+    ["aether_core", "#a855f7", "Pesquise", "Árvore de tecnologia, habilidades que sobem com o uso e engenharia reversa de destroços."],
+    ["aether_lantern", "#4ff3eb", "Jogue junto", "Multiplayer no mesmo Wi-Fi: até 5 jogadores no mundo de quem hospeda."],
+    ["hull_plate", "#a855f7", "Mods", "Todo o conteúdo é YAML + PNG. Adicione mods pelo próprio jogo."],
+    ["cargo_module", "#4ff3eb", "Mundos salvos", "Save automático, vários mundos e exportação para backup."],
+    ["aether_shard", "#a855f7", "3 idiomas", "Português, English e Español, com controles de toque e teclado."],
+  ];
+  document.getElementById("feats").innerHTML = feats.map((f, i) =>
+    `<div class="slot" style="--c:${f[1]}"><span class="n">${i + 1}</span><div class="ico"><img class="px" src="img/${f[0]}.png" alt=""></div><h3>${f[2]}</h3><p>${f[3]}</p></div>`
+  ).join("");
+
+  const shots = [
+    ["rede", "Partida na mesma rede, com um amigo"],
+    ["mundo", "Base com esteiras, perfuratriz e refinaria"],
+    ["mochila", "Mochila, equipamentos e criação de itens"],
+    ["pesquisa", "Árvore de pesquisa"],
+    ["mundos", "Mundos salvos"],
+    ["mods", "Mods pelas Configurações"],
+  ];
+  const gal = document.getElementById("gal");
+  gal.innerHTML = shots.map(s =>
+    `<figure><img class="px" src="img/${s[0]}.png" alt="${s[1]}" loading="lazy" width="800" height="400"><figcaption>${s[1]}</figcaption></figure>`
+  ).join("");
+  const step = dir => {
+    const w = gal.querySelector("figure").getBoundingClientRect().width + 16;
+    gal.scrollBy({ left: dir * w, behavior: "smooth" });
+  };
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("next").addEventListener("click", () => step(1));
+  gal.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+
+  const zoom = document.getElementById("zoom");
+  document.querySelectorAll(".gal img, .device img").forEach(img =>
+    img.addEventListener("click", () => { zoom.querySelector("img").src = img.src; zoom.classList.add("on"); }));
+  zoom.addEventListener("click", () => zoom.classList.remove("on"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") zoom.classList.remove("on"); });
+
+  document.getElementById("dl-version").textContent = "Versão " + VERSION;
+  document.querySelectorAll(".js-dl").forEach(a => {
+    if (DOWNLOAD_URL) {
+      a.href = DOWNLOAD_URL;
+      a.rel = "noopener";
+      a.target = "_blank";
+    } else if (a.classList.contains("btn")) {
+      a.classList.add("off");
+      const l = a.querySelector("span");
+      if (l) l.textContent = "Download em breve";
+    }
+  });
+}
+</script>
+</body>
+</html>
