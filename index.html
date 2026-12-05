@@ -144,6 +144,7 @@ footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);color:va
       <a class="btn alt" href="#imagens">Ver o jogo</a>
     </div>
     <p class="meta"><span id="dl-version">Versão 0.1.0</span> · <span>Android 7.0 ou mais novo</span> · <span>Grátis</span> · <span>Funciona sem internet</span></p>
+    <p class="meta" id="mirror-row" hidden>Não baixou? <a id="mirror" href="#" rel="noopener" target="_blank">Link alternativo (MediaFire)</a> · <a href="https://github.com/lvl3234minecraft-tech/craftdustry-pages/releases" rel="noopener" target="_blank">Todas as versões</a></p>
 
     <div class="stage">
       <img class="float px f1" src="img/aether_crystals.png" alt="">
@@ -233,7 +234,10 @@ footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);color:va
 <script>
 {
   // ===== Edite aqui =====
-  const DOWNLOAD_URL = "https://www.mediafire.com/file/6fswre6sgvemjs1/CraftdustryMMO-v0.1.0-build3.apk/file"; // link do APK no MediaFire
+  // Download oficial: sempre a versão mais nova publicada pelo GitHub.
+  const DOWNLOAD_URL = "https://github.com/lvl3234minecraft-tech/craftdustry-pages/releases/latest/download/CraftdustryMMO.apk";
+  // Link alternativo (deixe "" para esconder).
+  const MIRROR_URL = "https://www.mediafire.com/file/6fswre6sgvemjs1/CraftdustryMMO-v0.1.0-build3.apk/file";
   const VERSION = "0.1.0 · build 3";
   // ======================
 
@@ -281,6 +285,10 @@ footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);color:va
   document.addEventListener("keydown", e => { if (e.key === "Escape") zoom.classList.remove("on"); });
 
   document.getElementById("dl-version").textContent = "Versão " + VERSION;
+  if (MIRROR_URL) {
+    document.getElementById("mirror").href = MIRROR_URL;
+    document.getElementById("mirror-row").hidden = false;
+  }
   document.querySelectorAll(".js-dl").forEach(a => {
     if (DOWNLOAD_URL) {
       a.href = DOWNLOAD_URL;
